@@ -92,6 +92,9 @@ nav {
 }
 
 .brand {
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
   font-weight: 700;
   font-size: 1.05rem;
   text-transform: uppercase;
@@ -109,6 +112,91 @@ nav {
   font-size: 0.82rem;
   letter-spacing: 0.05em;
   transition: color 150ms var(--ease-out);
+}
+
+.views-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.85rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background:
+    linear-gradient(#0b0b10, #0b0b10) padding-box,
+    linear-gradient(90deg, #ff2e88, #ffb800, #00e0b0, #6b85ff, #c04dff, #ff2e88) border-box;
+  background-size: 100% 100%, 300% 100%;
+  animation: vb-ring 6s linear infinite alternate;
+  color: #f2f0e9;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 0 18px rgba(255, 46, 136, 0.35), 0 0 28px rgba(107, 133, 255, 0.25);
+}
+
+.views-badge[hidden] { display: none; }
+
+@media (min-width: 1100px) {
+  nav { flex-wrap: nowrap; }
+  .views-badge { margin-left: 0.85rem; margin-right: auto; padding: 0.3rem 0.65rem; font-size: 0.68rem; gap: 0.3rem; }
+  .views-badge .vb-num { font-size: 0.82rem; }
+  .nav-links { flex-wrap: nowrap; }
+  .nav-links a { padding: 0.6rem 0.42rem; }
+}
+
+.vb-num {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #ff5fa2, #ffd23f, #3df5c8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.vb-sep { opacity: 0.5; }
+
+.vb-num { font-variant-numeric: tabular-nums; }
+
+.vb-today {
+  margin-left: 0.2rem;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff2e88, #c04dff);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+@media (max-width: 419px) {
+  .vb-today { display: none; }
+}
+
+.views-badge { transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out); }
+
+@media (hover: hover) and (pointer: fine) {
+  .views-badge:hover {
+    transform: translateY(-1px) scale(1.03);
+    box-shadow: 0 0 26px rgba(255, 46, 136, 0.55), 0 0 40px rgba(107, 133, 255, 0.4);
+  }
+}
+
+.vb-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #3df5c8;
+  box-shadow: 0 0 0 0 rgba(61, 245, 200, 0.7);
+  animation: vb-pulse 1.8s ease-out infinite;
+}
+
+@keyframes vb-ring {
+  from { background-position: 0 0, 0% 0; }
+  to { background-position: 0 0, 100% 0; }
+}
+
+@keyframes vb-pulse {
+  to { box-shadow: 0 0 0 8px rgba(61, 245, 200, 0); }
 }
 
 a:focus-visible {
@@ -693,4 +781,6 @@ footer {
   .row { transition: background 150ms ease, color 150ms ease; }
   .marquee-track { animation: none; }
   .loop-copy { display: none; }
+  .views-badge, .vb-dot { animation: none; }
+  .views-badge:hover { transform: none; }
 }
