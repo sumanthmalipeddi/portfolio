@@ -169,7 +169,7 @@ nav {
 }
 
 @media (max-width: 419px) {
-  .vb-today { display: none; }
+  .vb-month { display: none; }
 }
 
 .views-badge { transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out); }
